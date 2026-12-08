@@ -17,12 +17,12 @@ jobs:
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.EC2_HOST }}
-          username: ubuntu
+          username: ec2-user
           key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            cd /home/ubuntu/portfolio
-            git pull origin main
-            docker build -t portfolio-img .
-            docker stop portfolio-container || true
-            docker rm portfolio-container || true
-            docker run -d -p 5000:80 --name portfolio-container portfolio-img
+         script: |
+  cd /home/ec2-user/portfolio
+  git pull origin main
+  docker build -t portfolio-img .
+  docker stop portfolio-container || true
+  docker rm portfolio-container || true
+  docker run -d -p 5000:80 --name portfolio-container portfolio-img
